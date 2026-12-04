@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baobab · Natural Skin Care, Curaçao</title>
-<meta name="description" content="Baobab by Asha African Assortment: natural skin care with African roots. Black soap, shea butter and baobab oil at the round market in Punda, Willemstad.">
+<meta name="description" content="Baobab: natural skin care with African roots. Black soap, shea butter and baobab oil at the round market in Punda, Willemstad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(244,238,228,.94);backdro
 .price{font-weight:500}
 .card .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest)}
+.stock{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--bark);margin-left:10px}
+.stock.out{color:#8A2F1F}
 /* how to */
 .steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
@@ -131,7 +133,7 @@ footer .brand span{color:var(--gold)}
         <defs><path id="ring" d="M150,150 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0"/></defs>
         <circle cx="150" cy="150" r="140" fill="none" stroke="#D9B46C" stroke-width="1.5"/>
         <circle cx="150" cy="150" r="128" fill="none" stroke="#D9B46C" stroke-width=".8" opacity=".6"/>
-        <text font-family="Jost, sans-serif" font-size="12" letter-spacing="4" fill="#C8A273"><textPath href="#ring" startOffset="50%" text-anchor="middle">BY ASHA AFRICAN ASSORTMENT</textPath></text>
+        <text font-family="Jost, sans-serif" font-size="12" letter-spacing="4" fill="#C8A273"><textPath href="#ring" startOffset="50%" text-anchor="middle">NATURAL SKIN CARE · CURAÇAO</textPath></text>
         <g fill="none" stroke="#D9B46C" stroke-width="3" stroke-linecap="round">
           <path d="M132 214 C128 180 124 156 138 136 L162 136 C176 156 172 180 168 214 Z"/>
           <path d="M140 136 C128 114 108 106 86 104 M146 134 C144 114 140 100 134 86 M154 134 C156 114 160 100 166 86 M160 136 C172 114 192 106 214 104"/>
@@ -147,7 +149,7 @@ footer .brand span{color:var(--gold)}
       <div>
         <p class="label">Our roots</p>
         <h2>Traditional ingredients, chosen with care</h2>
-        <p>The baobab tree grows across Africa and can live for centuries. Its seeds give a light, nourishing oil that has been part of skin and hair care for generations. Alongside it we carry African black soap and raw shea butter, sourced through Asha African Assortment.</p>
+        <p>The baobab tree grows across Africa and can live for centuries. Its seeds give a light, nourishing oil that has been part of skin and hair care for generations. Alongside it we carry African black soap and raw shea butter.</p>
         <p>We keep the range small on purpose: fewer products, each with a clear ingredient list and a reason to be on the shelf.</p>
       </div>
       <div class="story-card">
@@ -228,7 +230,7 @@ footer .brand span{color:var(--gold)}
   <div class="wrap">
     <div>
       <a class="brand" href="#top"><span>Baobab</span></a>
-      <p class="small" style="margin:6px 0 0">by Asha African Assortment · Willemstad, Curaçao</p>
+      <p class="small" style="margin:6px 0 0">Willemstad, Curaçao</p>
     </div>
     <p style="margin:0"><a href="[instagram link]">Instagram</a> · <a href="[facebook link]">Facebook</a></p>
   </div>
@@ -239,8 +241,10 @@ footer .brand span{color:var(--gold)}
 // WhatsApp number in international format, digits only (Curaçao starts with 5999).
 const WHATSAPP = "59995137819";
 // Products: change names, sizes and prices here. Leave price empty ("") to hide it.
+// stock: "" (in stock), "Few left", "Sold out" or "Coming soon". Sold out / Coming soon change the button to "Ask".
+// This list is updated by the Product agent from the master product sheet.
 const PRODUCTS = [
-  { name: "Baobab Oil", size: "[size]", price: "", tag: "Hero", text: "Light, fast-absorbing oil for face, body and hair." },
+  { name: "Baobab Oil", size: "[size]", price: "", tag: "Hero", text: "Light, fast-absorbing oil for face, body and hair.", stock: "" },
   { name: "African Black Soap", size: "[weight]", price: "", tag: "Cleansing", text: "Traditional raw black soap, wrapped by hand in kraft paper." },
   { name: "Raw Shea Butter", size: "[size]", price: "", tag: "Moisture", text: "Unrefined shea for dry skin, elbows, heels and hair ends." },
   { name: "Whipped Shea Body Butter", size: "[size]", price: "", tag: "Moisture", text: "Soft, whipped shea that melts into the skin." },
@@ -258,12 +262,12 @@ PRODUCTS.forEach(p => {
   card.innerHTML = `
     <div class="art">${icon}</div>
     <div class="body">
-      <span class="tag">${p.tag}</span>
+      <span><span class="tag">${p.tag}</span>${p.stock ? `<span class="stock${/Sold out|Coming soon/.test(p.stock) ? " out" : ""}">${p.stock}</span>` : ""}</span>
       <h3>${p.name}</h3>
       <p>${p.text}</p>
       <div class="meta">
         <span class="price">${p.price ? "XCG " + p.price : ""} <span style="color:#6E4F2E;font-weight:400">${p.size}</span></span>
-        <a class="btn btn-dark" href="${wa("Hi Baobab! I'd like to order: " + p.name + " (" + p.size + ")")}" target="_blank" rel="noopener">Order</a>
+        ${/Sold out|Coming soon/.test(p.stock || "") ? `<a class="btn btn-line" href="${wa("Hi Baobab! Please let me know when " + p.name + " is available.")}" target="_blank" rel="noopener">Ask</a>` : `<a class="btn btn-dark" href="${wa("Hi Baobab! I'd like to order: " + p.name + " (" + p.size + ")")}" target="_blank" rel="noopener">Order</a>`}
       </div>
     </div>`;
   grid.appendChild(card);
