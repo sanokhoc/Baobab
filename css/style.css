@@ -178,3 +178,51 @@ body.home header:not(.scrolled) .lang{color:var(--black)}
   .nav ul::-webkit-scrollbar{display:none}
   .hero-left{padding-top:150px}
 }
+
+/* ===== Rustic and approachable (5 Dec 2026) =====
+   Baobab must never look like a luxury brand: warm paper background,
+   regular-weight type, normal capitals, stamp-style labels. */
+:root{--paper:#FAF4E8;--paper-2:#F2E6C9;--line:#D9C8A6}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");letter-spacing:-.01em}
+section{padding:64px 0}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12}
+h3{letter-spacing:-.015em}
+.hero h1{font-weight:500;letter-spacing:-.03em;font-size:clamp(36px,4vw,56px);line-height:1.05}
+.products-head h2{font-weight:500;letter-spacing:-.025em}
+.page-head{padding:56px 0 8px}
+.page-head h1{font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.035em;margin-left:0}
+.big-stat b{font-weight:400;font-size:clamp(80px,9vw,110px);letter-spacing:-.05em;margin-left:0}
+.promo h3,.dark h3{font-weight:500;letter-spacing:-.025em}
+.steps li::before{font-weight:400}
+
+/* header and top strip */
+.announce{background:var(--tea);font-size:12px}
+header.scrolled .nav{background:var(--paper);border-bottom:1px solid var(--line)}
+
+/* warm hero: coffee instead of black, no glass card */
+.hero{min-height:min(700px,92vh)}
+.hero-left{background:var(--coffee)}
+.hero-left::before{opacity:.12}
+.hero-copy p{color:#F7EEDC}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-ghost-light{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.8)}
+.btn-ghost-light:hover{background:var(--white);color:var(--coffee)}
+.hero-right{background:var(--paper-2)}
+.stamp{position:absolute;right:48px;bottom:56px;width:150px;height:150px;border-radius:50%;border:2px dashed var(--coffee);color:var(--coffee);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg);font-size:12px;font-weight:500;line-height:1.25;text-transform:uppercase;letter-spacing:.06em;padding:16px}
+.stamp b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;text-transform:none;letter-spacing:0;color:var(--black);margin:4px 0}
+@media(max-width:860px){.stamp{right:20px;bottom:20px;width:118px;height:118px;font-size:10px}.stamp b{font-size:22px}}
+
+/* stamp-style labels and softer cards */
+.tag{background:var(--paper);border:1px dashed var(--coffee);color:var(--coffee);text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.tag.dark{background:var(--coffee);color:var(--white);border-style:solid}
+.card{background:#FFFCF6;border:1px solid var(--line)}
+.card .art{background:var(--paper-2)}
+.makers{border:1px dashed var(--coffee);background:#FFFCF6}
+.dark{background:var(--tea);color:#F7F3EA}
+.dark h3{color:var(--white)}
+.dark .tag{background:var(--paper);color:var(--coffee)}
+.steps li,.steps li:last-child,.info div,.info div:last-child,.story .cols{border-color:var(--line)}
+footer{border-top:1px solid var(--line)}
+.lang{background:transparent}
+@media(max-width:860px){.hero-right{min-height:300px;padding:30px 20px}.hero-right img{width:56%}}
