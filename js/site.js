@@ -18,6 +18,49 @@ const wa = (msg) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(
 const grid = document.getElementById("grid");
 const $ = (id) => document.getElementById(id);
 
+
+// Products page: one large section per product, with benefits and how to use.
+function photoTag(p) {
+  return p.photo ? `<img class="photo" src="${p.photo}" alt="${p.name}" loading="lazy">` : `<img src="${DEFAULT_PHOTO}" alt="" loading="lazy">`;
+}
+function buyButton(p, t) {
+  const out = /Sold out|Coming soon/.test(p.stock || "");
+  return out
+    ? `<a class="btn btn-line" href="${wa(t.wa_avail.replace("{name}", p.name))}" target="_blank" rel="noopener">${t.ask}</a>`
+    : `<a class="btn btn-fill" href="${wa(t.wa_order + p.name + " (" + p.size + ")")}" target="_blank" rel="noopener">${t.order}</a>`;
+}
+const slug = (s) => "p-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const pick = (p, field, lang) => p[field + "_" + lang] || p[field] || "";
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>';
+function renderStories(t, w, lang) {
+  const box = $("stories"), jump = $("jump");
+  if (!box) return;
+  const list = PRODUCTS.filter(p => p.stock !== "Discontinued");
+  jump.innerHTML = list.map(p => `<a href="#${slug(p.name)}">${p.name}</a>`).join("");
+  box.innerHTML = list.map((p, i) => {
+    const benefits = pick(p, "benefits", lang).split("|").map(x => x.trim()).filter(Boolean);
+    const how = pick(p, "how", lang);
+    const desc = pick(p, "desc", lang);
+    return `<section class="pstory${i % 2 ? " flip" : ""}" id="${slug(p.name)}">
+      <div class="wrap">
+        <div class="media">${photoTag(p)}${p.stock ? `<span class="tag dark">${w[p.stock] || p.stock}</span>` : ""}</div>
+        <div class="copy">
+          <span class="kicker">${w[p.tag] || p.tag}</span>
+          <h2>${p.name}</h2>
+          <p class="tagline">${pick(p, "text", lang)}</p>
+          ${desc ? `<p class="desc">${desc}</p>` : ""}
+          ${benefits.length ? `<h4>${t.why}</h4><ul class="benefits">${benefits.map(b => `<li>${CHECK}<span>${b}</span></li>`).join("")}</ul>` : ""}
+          ${how ? `<h4>${t.nav_how}</h4><p class="howto">${how}</p>` : ""}
+          <div class="buybox"><div><b>${priceLine(p, t)}</b><span>${p.size} · ${t.pickup}</span></div>${buyButton(p, t)}</div>
+        </div>
+      </div>
+    </section>`;
+  }).join("");
+}
+function priceLine(p, t) {
+  return p.price ? "XCG " + p.price : t.price_ask;
+}
+
 function render(lang) {
   const t = Object.assign({}, TEXT.en, TEXT[lang]);
   const w = t.words || {};
@@ -49,6 +92,7 @@ function render(lang) {
     grid.appendChild(card);
   });
   }
+  renderStories(t, w, lang);
   if ($("nav-wa")) $("nav-wa").href = wa(t.wa_general);
   if ($("ask-wa")) $("ask-wa").href = wa(t.wa_advice);
   if ($("maker-wa")) $("maker-wa").href = wa(t.wa_maker);

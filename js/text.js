@@ -55,12 +55,20 @@ const TEXT = {
   "wa_general": "Hi Baobab! I'd like to place an order.",
   "wa_advice": "Hi Baobab! I'd like advice on my skin. My skin type is: ",
   "wa_maker": "Hi Baobab! I'm a local maker and I'd like to stock my products with you.",
-  "words": {},
+  "words": {
+   "Hero": "Our favourite"
+  },
   "all_products": "See all products",
   "more_about": "More about us",
   "nav_home": "Home",
   "hero_visit": "Come say hi",
-  "stamp_top": "Find us at"
+  "stamp_top": "Find us at",
+  "featured": "Our favourite",
+  "all_range": "The whole range",
+  "all": "All",
+  "price_ask": "Ask us for the price",
+  "pickup": "Pick up in Punda",
+  "why": "Why you'll love it"
  },
  "pap": {
   "announce": "Bon bini! Tester i konseho den tienda · Ordená via WhatsApp, buska na Punda",
@@ -117,7 +125,7 @@ const TEXT = {
   "wa_advice": "Halo Baobab! Mi ke konseho pa mi kueru. Mi tipo di kueru ta: ",
   "wa_maker": "Halo Baobab! Mi ta un produktor lokal i mi ke bende mi produktonan serka boso.",
   "words": {
-   "Hero": "Favorito",
+   "Hero": "Nos favorito",
    "Cleansing": "Limpiesa",
    "Moisture": "Hidratashon",
    "Hair": "Kabei",
@@ -132,7 +140,13 @@ const TEXT = {
   "more_about": "Mas tokante nos",
   "nav_home": "Inicio",
   "hero_visit": "Pasa saluda nos",
-  "stamp_top": "Haña nos na"
+  "stamp_top": "Haña nos na",
+  "featured": "Nos favorito",
+  "all_range": "Tur nos produktonan",
+  "all": "Tur",
+  "price_ask": "Puntra nos pa e preis",
+  "pickup": "Buska na Punda",
+  "why": "Pakiko bo ta stima e"
  },
  "nl": {
   "announce": "Bon bini! Testers en advies in de winkel · Bestel via WhatsApp, ophalen in Punda",
@@ -189,7 +203,7 @@ const TEXT = {
   "wa_advice": "Hoi Baobab! Ik wil graag advies over mijn huid. Mijn huidtype is: ",
   "wa_maker": "Hoi Baobab! Ik ben een lokale maker en wil graag mijn producten bij jullie verkopen.",
   "words": {
-   "Hero": "Favoriet",
+   "Hero": "Onze favoriet",
    "Cleansing": "Reiniging",
    "Moisture": "Hydratatie",
    "Hair": "Haar",
@@ -204,7 +218,13 @@ const TEXT = {
   "more_about": "Meer over ons",
   "nav_home": "Home",
   "hero_visit": "Kom gedag zeggen",
-  "stamp_top": "Vind ons op"
+  "stamp_top": "Vind ons op",
+  "featured": "Onze favoriet",
+  "all_range": "Het hele assortiment",
+  "all": "Alles",
+  "price_ask": "Vraag naar de prijs",
+  "pickup": "Ophalen in Punda",
+  "why": "Waarom je het fijn vindt"
  },
  "es": {
   "announce": "¡Bon bini! Probadores y consejos en la tienda · Pide por WhatsApp y recoge en Punda",
@@ -261,7 +281,7 @@ const TEXT = {
   "wa_advice": "¡Hola Baobab! Quisiera consejos para mi piel. Mi tipo de piel es: ",
   "wa_maker": "¡Hola Baobab! Soy un productor local y me gustaría vender mis productos con ustedes.",
   "words": {
-   "Hero": "Favorito",
+   "Hero": "Nuestro favorito",
    "Cleansing": "Limpieza",
    "Moisture": "Hidratación",
    "Hair": "Cabello",
@@ -276,6 +296,12 @@ const TEXT = {
   "more_about": "Más sobre nosotros",
   "nav_home": "Inicio",
   "hero_visit": "Ven a saludarnos",
-  "stamp_top": "Encuéntranos en"
+  "stamp_top": "Encuéntranos en",
+  "featured": "Nuestro favorito",
+  "all_range": "Toda la gama",
+  "all": "Todos",
+  "price_ask": "Pregunta por el precio",
+  "pickup": "Recoge en Punda",
+  "why": "Por qué te encantará"
  }
 };
