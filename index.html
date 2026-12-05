@@ -4,274 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baobab · Natural Skin Care, Curaçao</title>
-<meta name="description" content="Baobab: natural skin care with African roots. Black soap, shea butter and baobab oil at the round market in Punda, Willemstad.">
+<meta name="description" content="Baobab: natural skin and hair care with African roots. Black soap, shea butter and baobab oil at the round market in Punda, Willemstad.">
+<link rel="icon" href="images/baobab-tree.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@200;300;400;500;600&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Baobab: monochrome chocolate + one warm gold */
-  --ink:#2E2219;        /* all text, borders, filled buttons */
-  --ink-soft:#5A4636;   /* helper text */
-  --canvas:#FFFFFF;     /* page */
-  --mist:#F5F0E8;       /* soft card */
-  --pollen:#F0DFB8;     /* light gold frame */
-  --gold:#D9B46C;       /* full-bleed bands */
-  --kraft:#C8A273;
-  --shadow:0 1px 8px rgba(46,34,25,.12);
-  --r-card:24px; --r-btn:16px; --r-pill:1000px;
-  --sans:'Jost',system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wordmark:'Cormorant Garamond',Georgia,serif;
+  /* Baobab brand, edition 02 */
+  --tea:#6F8F72;      /* filled buttons (primary action) */
+  --moss:#A7B88A;     /* promotional surfaces, card hairlines */
+  --coffee:#765548;   /* captions, helper text */
+  --cream:#F2E6C9;    /* soft surfaces, hairlines */
+  --black:#202220;    /* text, dark surfaces */
+  --white:#FFFFFF;
+  --sans:'Onest',Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:'Tinos','Liberation Serif','Times New Roman',Times,serif;
+  --r-card:10px; --r-img:15px; --r-tag:30px; --r-btn:600px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;letter-spacing:.012em}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--sans);font-size:16px;line-height:1.55;letter-spacing:-.022em;font-weight:400}
 a{color:inherit}
-img,svg{display:block}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-section{padding:64px 0}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:.02em}
-h2{font-size:clamp(32px,4.5vw,40px);line-height:1.18;margin-bottom:16px}
-h3{font-size:24px;line-height:1.25;font-weight:600}
-p{margin:0 0 16px}
-.muted{color:var(--ink-soft)}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r-pill);background:var(--canvas);font-size:15px;font-weight:500;letter-spacing:.007em;border:1px solid transparent}
-.pill.line{border-color:var(--ink);background:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:var(--r-btn);font-weight:500;font-size:16px;letter-spacing:.016em;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer}
-.btn-dark{background:var(--ink);color:var(--canvas)}
-.btn-dark:hover{background:var(--canvas);color:var(--ink)}
-.btn-line{background:transparent;color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:var(--canvas)}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 50px}
+@media(max-width:760px){.wrap{padding:0 20px}}
+section{padding:80px 0}
+h1,h2,h3{margin:0;font-weight:300;color:var(--black)}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.04;letter-spacing:-.052em}
+h3{font-size:20px;line-height:1.21;font-weight:500;letter-spacing:-.031em}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+p{margin:0 0 15px}
+.muted{color:var(--coffee)}
+.label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
 
-/* nav: floating, borderless */
-header{position:sticky;top:0;z-index:20;background:var(--gold);transition:background .2s}
-header.scrolled{background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+/* pill buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 40px;border-radius:var(--r-btn);font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:-.019em;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.btn-fill{background:var(--tea);color:var(--white)}
+.btn-fill:hover{background:var(--black)}
+.btn-white{background:var(--white);color:var(--black)}
+.btn-white:hover{background:var(--cream)}
+.btn-line{background:transparent;color:var(--black);border:1px solid var(--black)}
+.btn-line:hover{background:var(--black);color:var(--white)}
+.tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--r-tag);font-size:12px;font-weight:500;background:var(--white);color:var(--black);letter-spacing:-.01em}
+.tag.dark{background:var(--black);color:var(--white)}
+
+/* announcement bar */
+.announce{background:var(--black);color:var(--white);font-size:11px;text-align:center;padding:8px 20px;letter-spacing:0}
+
+/* header: over the hero, white once you scroll */
+header{position:sticky;top:0;z-index:30;height:0}
+.nav{display:flex;align-items:center;gap:40px;height:72px;color:var(--cream);transition:background .2s,color .2s}
+header.scrolled .nav{background:var(--white);color:var(--black);border-bottom:1px solid var(--cream)}
+.nav-in{display:flex;align-items:center;gap:40px;width:100%}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo span{font-family:var(--wordmark);font-weight:600;font-size:30px;letter-spacing:0}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;padding:10px 22px;border-radius:var(--r-btn);text-decoration:none;font-weight:500;font-size:16px}
-.nav ul a:hover,.nav ul a.active{background:var(--canvas)}
-header.scrolled .nav ul a:hover,header.scrolled .nav ul a.active{background:var(--mist)}
+.logo img{width:36px;height:auto}
+.logo .on-dark{display:none}
+.nav .logo .on-dark{display:block}.nav .logo .on-light{display:none}
+header.scrolled .nav .logo .on-dark{display:none}header.scrolled .nav .logo .on-light{display:block}
+.logo span{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;line-height:1}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:14px;opacity:.92}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.nav .btn{margin-left:auto;padding:12px 28px}
+.nav .btn .long{margin-left:-4px}
+@media(max-width:600px){.trust{gap:14px 24px}}
 @media(max-width:900px){.nav ul{display:none}}
 
-/* hero: the wordmark is the hero */
-.hero{background:var(--gold);padding:24px 0 72px;overflow:hidden}
-.hero .wrap{position:relative}
-.wordmark{font-family:var(--wordmark);font-weight:600;font-size:clamp(110px,22vw,300px);line-height:.9;letter-spacing:-.01em;margin:8px 0 0;text-align:center}
-.hero-cards{position:relative;height:300px;margin-top:-70px;display:flex;justify-content:center}
-.tilt{position:absolute;width:210px;height:270px;border-radius:var(--r-card);background:var(--canvas);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px}
-.tilt .ph{flex:1;border-radius:16px;background:var(--pollen);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tilt .ph img{width:100%;height:100%;object-fit:cover}
-.tilt b{font-weight:600;font-size:17px}
-.tilt small{font-size:15px;color:var(--ink-soft)}
-.t1{transform:translateX(-230px) rotate(-7deg);top:30px}
-.t2{transform:rotate(2deg);z-index:2}
-.t3{transform:translateX(230px) rotate(6deg);top:24px}
-.hero-copy{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:40px}
-.hero-copy p{font-size:20px;line-height:1.4;margin:0;max-width:540px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-@media(max-width:760px){
-  .hero-cards{height:220px;margin-top:-24px}
-  .tilt{width:124px;height:176px;padding:10px;gap:6px}
-  .tilt b{font-size:15px;line-height:1.2}
-  .tilt small,.t1 b,.t3 b{display:none}
-  .t1{transform:translateX(-106px) rotate(-7deg);top:22px}
-  .t3{transform:translateX(106px) rotate(6deg);top:18px}
-  .nav .btn{padding:12px 18px}
-  .nav .btn .long{display:none}
-  .hero-copy{grid-template-columns:1fr}
-  .hero-actions{justify-content:flex-start}
+/* hero: two panels */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(820px,100vh);padding:0}
+.hero-left{background:var(--black);color:var(--white);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:120px 50px 64px max(50px,calc((100vw - 1280px)/2 + 50px))}
+.hero-left::before{content:"";position:absolute;right:-12%;top:12%;width:95%;aspect-ratio:852/647;background:url(images/baobab-tree-cream.svg) center/contain no-repeat;opacity:.09}
+.hero-copy{position:relative;max-width:520px}
+.hero-copy .label{color:var(--cream)}
+.hero h1{color:var(--white);font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.055em;font-weight:400;margin:24px 0 18px}
+.hero h1 em.s{font-size:1.06em}
+.hero-copy p{font-size:15px;line-height:1.4;color:var(--cream);max-width:380px;margin-bottom:32px}
+.hero-right{background:var(--cream);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:110px 40px 60px}
+.hero-right img{width:min(62%,420px);height:auto}
+.stat-glass{position:absolute;right:50px;bottom:64px;width:190px;padding:20px;border-radius:var(--r-card);background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);color:var(--black)}
+.stat-glass small{display:block;font-size:12px;line-height:1.3;color:var(--coffee)}
+.stat-glass b{display:block;font-weight:200;font-size:52px;line-height:1;letter-spacing:-.056em;margin-top:22px}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-left{padding:120px 20px 48px;min-height:560px}
+  .hero-left::before{width:130%;right:-30%;top:14%}
+  .hero-right{padding:40px 20px;min-height:420px}
+  .stat-glass{right:20px;bottom:20px;width:160px;padding:16px}
+  .stat-glass b{font-size:40px;margin-top:14px}
+  .nav{gap:16px}.nav .btn{padding:11px 20px}.nav .btn .long{display:none}
 }
 
-/* feature card (white) */
-.feature{background:var(--canvas);border-radius:var(--r-card);box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
-.feature .media{border-radius:16px;background:var(--pollen);min-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.feature .media img{width:100%;height:100%;object-fit:cover}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
-.values div{background:var(--mist);border-radius:16px;padding:16px}
-.values b{display:block;font-weight:600}
-.values span{font-size:15px;color:var(--ink-soft)}
-@media(max-width:860px){.feature{grid-template-columns:1fr;padding:24px}.feature .media{min-height:240px}.values{grid-template-columns:1fr}}
+/* products heading + trust row */
+.products-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:40px}
+.products-head h2{font-size:clamp(28px,2.6vw,36px);line-height:1.08;letter-spacing:-.04em;font-weight:400}
+.trust{display:flex;gap:40px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.trust li{display:flex;align-items:center;gap:10px;font-size:14px}
+.trust svg{width:20px;height:20px;flex:none}
 
-/* products */
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.section-head p{max-width:520px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:var(--canvas);border-radius:var(--r-card);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column}
-.card .art{height:220px;border-radius:16px;background:var(--pollen);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card{background:var(--white);border:1.5px solid var(--moss);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:16px}
+.card .art{position:relative;aspect-ratio:4/3;border-radius:var(--r-img);overflow:hidden;background:var(--cream)}
 .card .art img{width:100%;height:100%;object-fit:cover}
+.card .art img.logo-img{object-fit:contain;padding:18% 24%}
 .card .badges{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
-.card .badges .pill{padding:6px 12px;font-size:15px}
-.badge-stock{background:var(--ink)!important;color:var(--canvas)}
-.card .body{padding:20px 8px 8px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card p{margin:0;font-size:16px;color:var(--ink-soft)}
-.card .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:16px}
-.price{font-weight:600;font-size:18px}
-.size{font-size:15px;color:var(--ink-soft);font-weight:400;margin-left:6px}
-.card .btn{padding:10px 20px;font-size:15px}
+.card h3{font-size:16px;font-weight:500;letter-spacing:-.022em}
+.card p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--coffee)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.price{font-size:14px}
+.size{color:var(--coffee);margin-left:6px}
+.card .btn{padding:11px 26px}
 
-/* how to: pollen frame */
-.frame{background:var(--pollen);border-radius:var(--r-card);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px;align-content:start}
-.steps li{counter-increment:s;background:var(--canvas);border-radius:16px;padding:20px 20px 20px 76px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:40px;height:40px;border-radius:var(--r-pill);background:var(--ink);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-weight:600}
-.steps b{display:block;font-weight:600}
-.ask{background:var(--canvas);border-radius:16px;padding:28px;margin-top:24px}
-@media(max-width:860px){.frame{grid-template-columns:1fr;padding:24px}}
+/* stat + story */
+.story{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:end}
+.big-stat b{display:block;font-weight:200;font-size:clamp(110px,12vw,152px);line-height:.9;letter-spacing:-.091em;margin-left:-.06em}
+.big-stat span{display:block;font-size:14px;color:var(--coffee);margin-top:12px;max-width:260px}
+.story h2{margin-bottom:24px}
+.story .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--black);padding-top:20px;margin-top:30px}
+.story .cols b{display:block;font-weight:500;font-size:14px;margin-bottom:4px}
+.story .cols span{font-size:14px;color:var(--coffee)}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:40px}.story .cols{grid-template-columns:1fr}}
 
-/* visit: full-bleed gold band */
-#visit{background:var(--gold)}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.info{display:grid;gap:12px;margin:24px 0 28px}
-.info div{background:var(--canvas);border-radius:16px;padding:16px 20px}
-.info b{display:block;font-weight:600}
-.coffee{background:var(--ink);color:var(--canvas);border-radius:var(--r-card);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.coffee .pill{background:var(--gold);color:var(--ink);align-self:flex-start}
-.coffee h3{font-size:32px;line-height:1.2;font-weight:700}
-@media(max-width:860px){.visit{grid-template-columns:1fr}.coffee{padding:28px}}
+/* how to use */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:70px 1fr;gap:10px;padding:20px 0;border-top:1px solid var(--black)}
+.steps li:last-child{border-bottom:1px solid var(--black)}
+.steps li::before{content:"0" counter(s);font-weight:200;font-size:32px;line-height:1;letter-spacing:-.04em}
+.steps b{display:block;font-weight:500;font-size:16px}
+.steps span{font-size:14px;color:var(--coffee)}
+.promo{background:var(--moss);border-radius:var(--r-card);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;color:var(--black)}
+.promo h3{font-size:32px;line-height:1.08;font-weight:300;letter-spacing:-.042em}
+.promo h3 em.s{font-weight:400}
+.promo p{font-size:16px;max-width:420px;margin:16px 0 0}
+.promo .btn{align-self:flex-start;padding:15px 48px;font-size:16px}
+@media(max-width:860px){.how{grid-template-columns:1fr}.promo{padding:30px}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info{margin:30px 0}
+.info div{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:15px 0;border-top:1px solid var(--black);font-size:15px}
+.info div:last-child{border-bottom:1px solid var(--black)}
+.info b{font-weight:500}
+.dark{background:var(--black);color:var(--cream);border-radius:var(--r-card);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative;overflow:hidden;min-height:380px}
+.dark::after{content:"";position:absolute;right:-40px;bottom:-30px;width:300px;aspect-ratio:852/647;background:url(images/baobab-tree-cream.svg) center/contain no-repeat;opacity:.12}
+.dark h3{color:var(--white);font-size:32px;line-height:1.08;font-weight:300;letter-spacing:-.042em;position:relative}
+.dark p{position:relative;margin:14px 0 0;font-size:15px;max-width:380px}
+.dark .tag{align-self:flex-start;background:var(--cream);color:var(--black)}
+@media(max-width:860px){.visit{grid-template-columns:1fr}.dark{padding:30px;min-height:300px}.info div{grid-template-columns:1fr;gap:2px}}
 
 /* makers */
-.makers{background:var(--mist);border-radius:var(--r-card);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.makers p{max-width:620px;margin:0}
+.makers{border:1px solid var(--black);border-radius:var(--r-card);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.makers p{max-width:620px;margin:12px 0 0;color:var(--coffee)}
+@media(max-width:760px){.makers{padding:24px}}
 
 /* footer */
-footer{padding:48px 0 40px;border-top:1px solid var(--mist)}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-footer a{text-decoration:none;font-weight:500;font-size:16px}
+footer{padding:50px 0 40px;border-top:1px solid var(--cream)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none;font-size:14px}
 footer a:hover{text-decoration:underline}
-footer small{display:block;margin-top:8px;font-size:15px;color:var(--ink-soft)}
+footer small{display:block;margin-top:8px;font-size:12px;color:var(--coffee)}
+footer .logo{color:var(--black)}
 </style>
 </head>
 <body>
 
+<div class="announce">Testers and advice in store · Order on WhatsApp, pick up in Punda</div>
+
 <header id="hdr">
-  <nav class="wrap nav" aria-label="Main">
-    <a class="logo" href="#top" aria-label="Baobab home">
-      <svg width="30" height="30" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg>
-      <span>Baobab</span>
-    </a>
-    <ul>
-      <li><a href="#story">Our roots</a></li>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#how">How to use</a></li>
-      <li><a href="#visit">Visit us</a></li>
-    </ul>
-    <a class="btn btn-dark" id="nav-wa" href="#">Order<span class="long">&nbsp;on WhatsApp</span></a>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top" aria-label="Baobab home"><img class="on-light" src="images/baobab-tree.svg" alt=""><img class="on-dark" src="images/baobab-tree-cream.svg" alt=""><span>Baobab</span></a>
+      <ul>
+        <li><a href="#story">about us</a></li>
+        <li><a href="#products">products</a></li>
+        <li><a href="#how">how to use</a></li>
+        <li><a href="#visit">visit us</a></li>
+      </ul>
+      <a class="btn btn-fill" id="nav-wa" href="#">order<span class="long">on WhatsApp</span></a>
+    </div>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
-      <h1 class="wordmark">Baobab</h1>
-      <div class="hero-cards" aria-hidden="true">
-        <div class="tilt t1"><div class="ph"><svg width="96" height="96" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#2E2219" stroke-width="1.8" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg></div><b>African Black Soap</b><small>Gentle foam, hand-wrapped</small></div>
-        <div class="tilt t2"><div class="ph"><svg width="96" height="96" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#2E2219" stroke-width="1.8" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg></div><b>Baobab Oil</b><small>Face, body and hair</small></div>
-        <div class="tilt t3"><div class="ph"><svg width="96" height="96" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#2E2219" stroke-width="1.8" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg></div><b>Raw Shea Butter</b><small>For dry skin and ends</small></div>
-      </div>
+    <div class="hero-left">
       <div class="hero-copy">
-        <div>
-          <p>Natural skin care with African roots. Black soap, shea butter and baobab oil, with advice and testers in our store at the round market in Punda.</p>
-          <div class="chips">
-            <span class="pill">Every ingredient listed</span>
-            <span class="pill">Testers in store</span>
-            <span class="pill">Local makers</span>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="#products">See the products</a>
-          <a class="btn btn-line" href="#visit">Visit the store</a>
-        </div>
+        <span class="label">Baobab · Willemstad, Curaçao</span>
+        <h1>natural skin care with African <em class="s">roots</em></h1>
+        <p>black soap, shea butter and baobab oil, with testers and honest advice in our store at the round market in Punda.</p>
+        <a class="btn btn-white" href="#products">see the products</a>
       </div>
+    </div>
+    <div class="hero-right">
+      <img src="images/baobab-tree.svg" alt="Baobab tree logo" width="852" height="647">
+      <div class="stat-glass"><small>years a baobab tree can live</small><b>1000+</b></div>
     </div>
   </section>
 
-  <section id="story">
+  <section id="products">
     <div class="wrap">
-      <div class="feature">
-        <div class="media"><svg width="200" height="200" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#2E2219" stroke-width="1.2" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg></div>
-        <div>
-          <span class="pill line">Our roots</span>
-          <h2 style="margin-top:20px">Traditional ingredients, chosen with care</h2>
-          <p>The baobab tree grows across Africa and can live for centuries. Its seeds give a light, nourishing oil that has been part of skin and hair care for generations. Alongside it we carry African black soap and raw shea butter.</p>
-          <p class="muted">We keep the range small on purpose: fewer products, each with a clear ingredient list and a reason to be on the shelf.</p>
-          <div class="values">
-            <div><b>Clear labels</b><span>Every ingredient listed.</span></div>
-            <div><b>Try first</b><span>Testers and advice in store.</span></div>
-            <div><b>Local too</b><span>We stock Curaçao makers.</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="products" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div><span class="pill line">Products</span><h2 style="margin:20px 0 0">The Baobab range</h2></div>
-        <p class="muted">Tap "Order" to send us a WhatsApp message. We'll confirm availability and arrange pickup at the store.</p>
+      <div class="products-head">
+        <h2>our natural, hand-picked<br>skin and hair <em class="s">care</em></h2>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>every ingredient listed</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5l-4 9a3 3 0 0 0 3 4h6a3 3 0 0 0 3-4l-4-9V3"/><path d="M8 15h8"/></svg>testers in store</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>local makers</li>
+        </ul>
       </div>
       <div class="grid" id="grid"></div>
+      <p class="muted" style="font-size:14px;margin:24px 0 0">Tap "order" to send us a WhatsApp message. We confirm availability and you pick up at the store.</p>
+    </div>
+  </section>
+
+  <section id="story" style="padding-top:0">
+    <div class="wrap story">
+      <div class="big-stat"><b>3</b><span>core ingredients: African black soap, raw shea butter and baobab oil</span></div>
+      <div>
+        <span class="label muted">about us</span>
+        <h2 style="margin-top:16px">traditional ingredients, chosen with <em class="s">care</em></h2>
+        <p>The baobab tree grows across Africa and can live for centuries. Its seeds give a light, nourishing oil that has been part of skin and hair care for generations. Alongside it we carry African black soap and raw shea butter.</p>
+        <div class="cols">
+          <div><b>a small range, on purpose</b><span>Fewer products, each with a clear ingredient list and a reason to be on the shelf.</span></div>
+          <div><b>try first</b><span>Testers and advice in store, so you know what suits your skin.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="how" style="padding-top:0">
-    <div class="wrap">
-      <div class="frame">
-        <div>
-          <span class="pill">How to use</span>
-          <h2 style="margin-top:20px">African black soap, the right way</h2>
-          <p>Raw black soap is rich and gentle when used well. A little goes a long way.</p>
-          <div class="ask">
-            <h3>Not sure what suits you?</h3>
-            <p class="muted" style="margin:8px 0 20px">Message us about your skin type, or come by and try the testers in our consultation corner.</p>
-            <a class="btn btn-dark" id="ask-wa" href="#">Ask on WhatsApp</a>
-          </div>
-        </div>
+    <div class="wrap how">
+      <div>
+        <span class="label muted">how to use</span>
+        <h2 style="margin-top:16px">African black soap, the right <em class="s">way</em></h2>
         <ol class="steps">
-          <li><b>Break off a small piece</b>Keep the rest of the soap dry in a closed container.</li>
-          <li><b>Lather in wet hands</b>Rub the piece between your hands, then use only the foam on your skin.</li>
-          <li><b>Rinse well and moisturise</b>Follow with shea butter or a few drops of baobab oil.</li>
+          <li><div><b>break off a small piece</b><span>Keep the rest of the soap dry in a closed container.</span></div></li>
+          <li><div><b>lather in wet hands</b><span>Rub the piece between your hands, then use only the foam on your skin.</span></div></li>
+          <li><div><b>rinse well and moisturise</b><span>Follow with shea butter or a few drops of baobab oil.</span></div></li>
         </ol>
       </div>
+      <div class="promo">
+        <div>
+          <h3>not sure what suits <em class="s">you?</em></h3>
+          <p>Message us about your skin type, or come by and try the testers in our consultation corner.</p>
+        </div>
+        <a class="btn btn-white" id="ask-wa" href="#">ask on WhatsApp</a>
+      </div>
     </div>
   </section>
 
-  <section id="visit">
+  <section id="visit" style="padding-top:0">
     <div class="wrap visit">
       <div>
-        <span class="pill">Visit us</span>
-        <h2 style="margin-top:20px">Find us at the round market</h2>
+        <span class="label muted">visit us</span>
+        <h2 style="margin-top:16px">find us at the round <em class="s">market</em></h2>
         <div class="info">
-          <div><b>Address</b>Marshe Nobo (round market), [unit number], Punda, Willemstad, Curaçao</div>
-          <div><b>Opening hours</b>Monday to Friday 8:30 to 17:00 · Saturday 9:00 to 17:00 · Sunday closed</div>
+          <div><b>address</b><span>Marshe Nobo (round market), [unit number], Punda, Willemstad, Curaçao</span></div>
+          <div><b>opening hours</b><span>Monday to Friday 8:30 to 17:00 · Saturday 9:00 to 17:00 · Sunday closed</span></div>
           <div><b>WhatsApp</b><span id="wa-display">[number]</span></div>
         </div>
-        <a class="btn btn-dark" href="https://maps.google.com/?q=Marshe+Nobo+Willemstad+Curacao" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn btn-fill" href="https://maps.google.com/?q=Marshe+Nobo+Willemstad+Curacao" target="_blank" rel="noopener">open in Google Maps</a>
       </div>
-      <div class="coffee">
-        <span class="pill">In the store</span>
+      <div class="dark">
+        <span class="tag">in the store</span>
         <div>
-          <h3>Coffee, advice and a quiet corner</h3>
-          <p style="margin:12px 0 0;opacity:.85">Have an espresso at our coffee bar, try products at your own pace, and sit down with us for advice on your skin.</p>
+          <h3>coffee, advice and a quiet <em class="s">corner</em></h3>
+          <p>Have an espresso at our coffee bar, try products at your own pace, and sit down with us for advice on your skin.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section style="padding-top:0">
     <div class="wrap">
       <div class="makers">
         <div>
-          <span class="pill line">Local makers</span>
-          <h2 style="margin-top:20px">Made in Curaçao, on our shelves</h2>
-          <p class="muted">Next to our African-sourced range, we stock products from local makers. Are you a maker of natural skin or body care? We'd love to hear from you.</p>
+          <span class="label muted">local makers</span>
+          <h2 style="margin-top:16px;font-size:clamp(28px,3vw,36px)">made in Curaçao, on our <em class="s">shelves</em></h2>
+          <p>Next to our African-sourced range, we stock products from local makers. Do you make natural skin or body care? We'd love to hear from you.</p>
         </div>
-        <a class="btn btn-line" id="maker-wa" href="#">Become a stockist</a>
+        <a class="btn btn-line" id="maker-wa" href="#">become a stockist</a>
       </div>
     </div>
   </section>
@@ -280,12 +295,12 @@ footer small{display:block;margin-top:8px;font-size:15px;color:var(--ink-soft)}
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#top"><span>Baobab</span></a>
-      <small>Natural skin care · Willemstad, Curaçao</small>
+      <a class="logo" href="#top"><img class="on-light" src="images/baobab-tree.svg" alt=""><img class="on-dark" src="images/baobab-tree-cream.svg" alt=""><span>Baobab</span></a>
+      <small>natural skin and hair care · Willemstad, Curaçao</small>
     </div>
     <ul>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#visit">Visit us</a></li>
+      <li><a href="#products">products</a></li>
+      <li><a href="#visit">visit us</a></li>
     </ul>
     <ul>
       <li><a href="[instagram link]">Instagram</a></li>
@@ -312,8 +327,8 @@ const PRODUCTS = [
 ];
 // =====================
 
+const DEFAULT_PHOTO = "images/baobab-tree.svg"; // used until a product has its own photo
 const wa = (msg) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-const icon = '<svg width="90" height="90" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#2E2219" stroke-width="1.8" stroke-linecap="round"><path d="M24 54 C22 40 20 30 26 22 L34 22 C40 30 38 40 36 54 Z"/><path d="M27 22 C22 14 14 11 6 11 M30 22 C30 14 29 9 27 4 M33 22 C38 14 46 11 54 11"/><path d="M16 54 L44 54"/></svg>';
 const grid = document.getElementById("grid");
 PRODUCTS.forEach(p => {
   const out = /Sold out|Coming soon/.test(p.stock || "");
@@ -321,18 +336,18 @@ PRODUCTS.forEach(p => {
   card.className = "card";
   card.innerHTML = `
     <div class="art">
-      ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : icon}
-      <div class="badges"><span class="pill">${p.tag}</span>${p.stock ? `<span class="pill badge-stock">${p.stock}</span>` : ""}</div>
+      ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : `<img class="logo-img" src="${DEFAULT_PHOTO}" alt="" loading="lazy">`}
+      <div class="badges"><span class="tag">${p.tag}</span>${p.stock ? `<span class="tag dark">${p.stock}</span>` : ""}</div>
     </div>
-    <div class="body">
+    <div>
       <h3>${p.name}</h3>
       <p>${p.text}</p>
-      <div class="meta">
-        <span class="price">${p.price ? "XCG " + p.price : ""}<span class="size">${p.size}</span></span>
-        ${out
-          ? `<a class="btn btn-line" href="${wa("Hi Baobab! Please let me know when " + p.name + " is available.")}" target="_blank" rel="noopener">Ask</a>`
-          : `<a class="btn btn-dark" href="${wa("Hi Baobab! I'd like to order: " + p.name + " (" + p.size + ")")}" target="_blank" rel="noopener">Order</a>`}
-      </div>
+    </div>
+    <div class="meta">
+      <span class="price">${p.price ? "XCG " + p.price : ""}<span class="size">${p.size}</span></span>
+      ${out
+        ? `<a class="btn btn-line" href="${wa("Hi Baobab! Please let me know when " + p.name + " is available.")}" target="_blank" rel="noopener">ask</a>`
+        : `<a class="btn btn-fill" href="${wa("Hi Baobab! I'd like to order: " + p.name + " (" + p.size + ")")}" target="_blank" rel="noopener">order</a>`}
     </div>`;
   grid.appendChild(card);
 });
@@ -342,7 +357,8 @@ document.getElementById("maker-wa").href = wa("Hi Baobab! I'm a local maker and 
 document.querySelectorAll("#nav-wa,#ask-wa,#maker-wa").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 document.getElementById("wa-display").textContent = WHATSAPP.includes("X") ? "[number]" : "+" + WHATSAPP;
 const hdr = document.getElementById("hdr");
-addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 40), {passive:true});
+const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 40);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
 </script>
 </body>
 </html>
